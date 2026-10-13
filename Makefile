@@ -11,6 +11,8 @@ check:
 	@test -f srcs/.env || { echo "Missing srcs/.env (copy srcs/.env.example)"; exit 1; }
 	@test -f secrets/db_password.txt || { echo "Missing secrets/db_password.txt"; exit 1; }
 	@test -f secrets/db_root_password.txt || { echo "Missing secrets/db_root_password.txt"; exit 1; }
+	@test -f secrets/wp_admin_password.txt || { echo "Missing secrets/wp_admin_password.txt"; exit 1; }
+	@test -f secrets/wp_user_password.txt || { echo "Missing secrets/wp_user_password.txt"; exit 1; }
 
 dirs:
 	mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress

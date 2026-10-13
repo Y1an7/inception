@@ -10,7 +10,7 @@ chown -R mysql:mysql /run/mysqld /var/lib/mysql
 if [ ! -d /var/lib/mysql/mysql ]; then
     echo "[mariadb] first start: creating the data directory"
     mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
- 
+
     mariadbd --user=mysql --bootstrap <<SQL
 USE mysql;
 FLUSH PRIVILEGES;
@@ -23,5 +23,5 @@ FLUSH PRIVILEGES;
 SQL
     echo "[mariadb] database '${MYSQL_DATABASE}' and user '${MYSQL_USER}' created"
 fi
- 
+
 exec "$@"
