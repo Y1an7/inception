@@ -10,9 +10,9 @@ The result is a WordPress website served over HTTPS at `http://rozhang.42.fr`, m
 
 - **NGINX** - the only entry point, on port 443, with TLS 1.2 or 1.3 only.
 - **WordPress + PHP-FPM** - runs the website's PHP code.
-- **MarisDB** - stores the website's database.
+- **MariaDB** - stores the website's database.
 
-A request travels from the browser to NGINX, which passes PHP pages to WordPress; WordPress reads its content from MarisDB, and the page goes back the same way.
+A request travels from the browser to NGINX, which passes PHP pages to WordPress; WordPress reads its content from MariaDB, and the page goes back the same way.
 
 The layers, from the bottom up:
 
