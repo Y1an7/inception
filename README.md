@@ -4,9 +4,9 @@
 
 ## Description
 
-Inception is a system administration project that from the 42 curriculum. Its goal is to build a small, self-contained web infrastructure with Docker Compose, under strict rules: each service runs in its own container, each image is built from its own Dockerfile on Debian, and the whole stack runs inside a virtual machine. 
+Inception is a system administration project from the 42 curriculum. Its goal is to build a small, self-contained web infrastructure with Docker Compose, under strict rules: each service runs in its own container, each image is built from its own Dockerfile on Debian, and the whole stack runs inside a virtual machine. 
 
-The result is a WordPress website served over HTTPS at `http://rozhang.42.fr`, made of three containers:
+The result is a WordPress website served over HTTPS at `https://rozhang.42.fr`, made of three containers:
 
 - **NGINX** - the only entry point, on port 443, with TLS 1.2 or 1.3 only.
 - **WordPress + PHP-FPM** - runs the website's PHP code.
@@ -32,7 +32,7 @@ Data: two named volumes, stored in /home/rozhang/data, keep the database and the
 
 ### Prerequisites
 
-- **A Linux vortual machine** - here Debian 12 in VirtualBox, reachable over SSH. so the project can be edited and run from a termianl (i use VS Code with Remote-SSH).
+- **A Linux virtual machine** - here Debian 12 in VirtualBox, reachable over SSH. so the project can be edited and run from a terminl (i use VS Code with Remote-SSH).
 - **Docker Engine with the Compose Plugin** - installed from Docker's official Debian repository. Check with `docker compose version`.
 - **make** - runs the Makefile, which builds and starts the whole stack with one command line.
 - **git** - to clone the repository. The project files live inside the VM, not on the host.
@@ -40,7 +40,7 @@ Data: two named volumes, stored in /home/rozhang/data, keep the database and the
 The project must run inside a virtual machine, for three reasons:
 
 1.**The subject requires it.**
-2.**Administractor rights.** Installing and running Docker, and adding `rozhang.42.fr` to `/etc/hosts`, need root (`sudo`). Students don't have it on the school computers, but they do inside their own VM.
+2.**Administrator rights.** Installing and running Docker, and adding `rozhang.42.fr` to `/etc/hosts`, need root (`sudo`). Students don't have it on the school computers, but they do inside their own VM.
 3.**A clean, isolated environment.** The VM is a fresh Debian that i fully control: the stack cannot interfere with the host, an evaluator gets the same environment, and a snapshot can bring it back to a known state.
 
 ### Configuration
@@ -53,7 +53,7 @@ Create them before the first `make`:
 # 1. settings: copy the template, then adjust the values (domain, data path, user name)
 cp srcs/.env.example srcs/.env
 
-# 2. passwords: one ramdom value per file
+# 2. passwords: one random value per file
 mkdir -p secrects
 for f in db_password db_root_password wp_admin_password wp_user_password; do
 	openssl rand -hex 16 > secrets/$f.txt
@@ -65,7 +65,7 @@ echo "127.0.0.1 rozhang.42.fr" | sudo tee -a /etc/hosts
 
 `make` checks that these files exist, and stops with a clear message if one is missing.
 
-> Generate the passwords only once: MariaDb and WordPress store them at thier first start.
+> Generate the passwords only once: MariaDb and WordPress store them at their first start.
 > If you change them later, the stored ones no longer match; run `make fclean` to start again from zero.
 
 
@@ -73,7 +73,7 @@ echo "127.0.0.1 rozhang.42.fr" | sudo tee -a /etc/hosts
 
 Every command runs from the repository's root folder.
 
-`make`			Check the condiguration, builds the images if needed, and starts the three containers in the background | keep data
+`make`			Check the configuration, builds the images if needed, and starts the three containers in the background | keep data
 `make down`		Stops and removes the conatiners and the network | keep data
 `make ps`		Shows the state of the containers
 `make logs`		Follows the logs of all services (`Ctrl+C` stop watching, not the services)
@@ -113,7 +113,6 @@ The **Makefile** is the single entry point: `make` checks the configuration and 
 +-- Makefile                  one command to build and start everything
 +-- README.md, USER_DOC.md, DEV_DOC.md
 +-- .gitignore                keeps srcs/.env and secrets/ out of git
-+-- docs/debugging-log.md     the problems met and how they were solved
 +-- secrets/                  the passwords (local only, not in git)
 +-- srcs/
     +-- docker-compose.yml    the three services, the network, the volumes and the secrets
@@ -149,7 +148,7 @@ The service then runs as the container's main process (PID 1) and stops cleanly.
 
 - **Named volumes stored in `/home/rozhang/data`.** The database and the website files live in two named volumes whose data sits in that folder, so they survive `make down`, an image rebuild and a reboot. The MariaDB image keeps `/var/lib/mysql` empty, so a brand-new volume always gets a proper first start.
 
-- **Every image built locally.** `pull_policy: build` makes Compose build each image from its Dockerfile, instead of downloading the official image with the same name from Docker Hub Every image starts from `debian:bookworm` and is tagged `inception`, never `latest`.
+- **Every image built locally.** `pull_policy: build` makes Compose build each image from its Dockerfile, instead of downloading the official image with the same name from Docker Hub. Every image starts from `debian:bookworm` and is tagged `inception`, never `latest`.
 
 - **NGINX as the only entrance: port 443, TLS 1.2 and 1.3 only.** Only NGINX publishes a port. It encrypts every connection and forwards PHP requests to `wordpress:9000` over FastCGI; MariaDB and PHP-FPM are reachable only inside the `inception` network.
 
